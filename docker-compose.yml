@@ -1,0 +1,21 @@
+services:
+  telegram-bot:
+    build: .
+    container_name: telegram-crawl-pic1s-bot
+    restart: unless-stopped
+    volumes:
+      - ./downloads:/app/downloads
+      - ./credentials.json:/app/credentials.json:ro
+      - ./.env:/app/.env:ro  # Mount .env nếu cần
+    environment:
+      - PYTHONPATH=/app
+      - TZ=Asia/Ho_Chi_Minh
+      - PYTHONUNBUFFERED=1
+      - DISPLAY=:99
+    # Thêm shm_size cho Chrome
+    shm_size: '2gb'
+    # Tăng memory limit
+    mem_limit: 2g
+    # Sử dụng init để quản lý processes
+    init: true
+    command: python main_v1_fine.py
